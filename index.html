@@ -447,7 +447,7 @@ textarea{min-height:90px;resize:vertical}
 .contact h3{margin:0 0 .4rem;font-size:1rem;color:var(--muted);font-weight:600}
 .contact p{margin:0;font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
 .contact a{color:inherit}
-.contact a[href^="mailto:"]{overflow-wrap:break-word;font-size:clamp(.88rem,4.4vw,1.15rem)}
+.contact a[href^="mailto:"]{overflow-wrap:break-word;font-size:clamp(.82rem,4.2vw,1rem)}
 .todo{color:var(--red);font-weight:500;font-size:.9rem;display:block;margin-top:.2rem}
 
 .lb{position:fixed;inset:0;background:rgba(10,15,12,.92);display:none;place-items:center;z-index:50;padding:calc(env(safe-area-inset-top,0px) + 1rem) 1rem calc(env(safe-area-inset-bottom,0px) + 1rem)}
@@ -492,12 +492,6 @@ details.past>summary+*{margin-top:1.6rem}
 .lb .lbn[hidden]{display:none}
 .lb .lbcount{font-size:.9rem;opacity:.8;margin-top:.2rem}
 .lb img{touch-action:pan-y}
-.fab{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px}
-.fab a{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.28)}
-.fab .fab-call{background:var(--green);color:var(--on-green);border:2px solid var(--green)}
-.fab .fab-wa{background:var(--surface);color:var(--green);border:2px solid var(--green)}
-.fab svg{width:20px;height:20px;fill:currentColor;flex:none}
-@media (max-width:820px){footer{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}}
 .msticky{position:sticky;top:var(--hdr,64px);z-index:15;background:var(--surface);margin:0 -1rem 1rem;padding:.6rem 1rem .5rem;border-bottom:1px solid var(--line)}
 .msticky .search{margin-bottom:.5rem;max-width:none}
 .msticky .mcount{margin:.2rem 0 .4rem}
@@ -807,7 +801,6 @@ details.past>summary+*{margin-top:1.6rem}
   </div>
 </footer>
 
-<div class="fab" role="group" aria-label="Contact KRA"><a class="fab-call" href="tel:+918123074267"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg><span>Call</span></a><a class="fab-wa" href="https://wa.me/918123074267" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg><span>WhatsApp</span></a></div>
 <button class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="lbx">Close</button><button class="lbn lbprev" id="lbprev" type="button" aria-label="Previous photo">&#8249;</button><button class="lbn lbnext" id="lbnext" type="button" aria-label="Next photo">&#8250;</button><figure style="margin:0"><img id="lbimg" alt=""><p id="lbcap"></p><p class="lbcount" id="lbcount" aria-live="polite"></p></figure></div>
 <script>

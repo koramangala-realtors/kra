@@ -350,6 +350,5 @@ These are hidden so the live site shows only real information. Do not delete the
 - **Photo viewer (lightbox):** swipe left or right, arrow buttons, arrow keys, a "3 / 59" counter, Esc or tap outside to close. It works for the gallery and for every photo strip.
 - **Collapsed blocks:** past committees (2024 and 2021) and older events (Meetings and visits, Election) sit inside `<details class="past">`. Events run newest first. New events go at the top of Past events.
 - **Video:** it pauses when scrolled out of view, when the tab is hidden, and when another video starts.
-- **Floating contact:** a Call and WhatsApp button stays at the bottom left (`.fab`), using KRA's number 8123074267.
 - **Members:** search, the count and an A to Z bar stay below the header while scrolling. Phone numbers stay public, as KRA and its parent organisations require.
 - **Page length:** about 16,500 px on a phone (was about 26,500 px).
