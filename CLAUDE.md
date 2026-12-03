@@ -50,12 +50,12 @@ The site is a single, self-contained page with no build step, no framework and n
 
 - **CSS** sits in one `<style>` block in `<head>`. All colours are CSS variables on `:root`, with a dark-mode set under `prefers-color-scheme: dark` and `[data-theme="dark"]`.
 - **JS** sits in one `<script>` block at the end of `<body>`. It is plain vanilla JavaScript.
-- **Images** live in `/images/` and are referenced by relative path (e.g. `images/home-01.jpg`). Every image except the first home page photo and the logo uses `loading="lazy"`. Keep new photos to at most about 1000px on the long side, JPEG quality 55–65, so the site stays fast on mobile data.
-- **Fonts** come from Google Fonts: "Anek Latin" for English and "Anek Kannada" for Kannada, with system fallbacks. Kannada text uses the `.kn` class.
+- **Images** live in `/images/` as **WebP** (`.webp`) and are referenced by relative path (e.g. `images/home-02.webp`). Only the first two top-strip photos load immediately; every other image uses `loading="lazy"`. Keep new photos to at most about 1000px on the long side, WebP quality about 68 (made with Pillow: `im.save(path,'WEBP',quality=68,method=6)`). The one JPEG kept is `images/home-01.jpg`, used only for the WhatsApp/Facebook link preview (social apps prefer JPEG).
+- **Fonts** are hosted on this site in `/fonts/` (6 `.woff2` files, with the `@font-face` rules inside the `<style>` block): "Anek Latin" for English and "Anek Kannada" for Kannada, with system fallbacks. There are no requests to Google. Kannada text uses the `.kn` class.
 
 ## Image naming
 
-Every file in `/images/` is named `<section>-<number>[-<person>].jpg`, so it is clear where each photo is used:
+Every file in `/images/` is named `<section>-<number>[-<person>].webp`, so it is clear where each photo is used:
 
 | Prefix | Where it is used |
 |---|---|
@@ -67,8 +67,9 @@ Every file in `/images/` is named `<section>-<number>[-<person>].jpg`, so it is 
 | `event-meetings-2026-NN` / `event-cricket-2026-NN` / `event-election-2026-NN` | Rotating strips inside each past event |
 | `event-cricket-2026-banner-01` | Tournament banner beside the event details |
 | `sponsor-poster-NN` | Rotating sponsor posters |
+| `thumbs/gallery-<album>-NN.webp` | 520px thumbnails used by the gallery grid (the lightbox opens the full photo). Make one for every new gallery photo |
 | `gallery-<album>-NN` | Gallery photos, by album (new album: `gallery-kannada-rajyotsava-cup-2026-NN`, 17 photos) |
-| `members/member-NNN.jpg` | Member directory face photos (200px, cropped from the membership forms) |
+| `members/member-NNN.webp` | Member directory face photos (200px, cropped from the membership forms) |
 
 When adding a photo, follow the same pattern and continue the numbering. To replace a person's photo, overwrite the file with the same name.
 
@@ -115,7 +116,7 @@ Current albums: "Meetings and visits 2026" (5 photos), "Cricket Tournament 2026"
 **Members.** One object per member: `n` name, `f` firm, `a` area of business, `p` photo file in `images/members/`, optional `l` languages and `ph` phone. The list is sorted by name. To add a member, add a row and a photo.
 
 ```js
-const members=[ {n:"Name", f:"Firm", a:"Area of business", p:"member-101.jpg"}, ... ];
+const members=[ {n:"Name", f:"Firm", a:"Area of business", p:"member-101.webp"}, ... ];
 ```
 
 **Carousels.** `carousel(box, dotsEl, delayMs, firstDelayMs)` in the script makes any horizontal strip auto-rotate with dots, but only when it overflows (on mobile). Rotation pauses for 8 seconds after a touch, and stops when the strip is off-screen. Under `prefers-reduced-motion` it still rotates but jumps instead of sliding. Many phones have this setting on, and the client wants rotation everywhere. Tapping any image in `#teams`, `#posters` or `#gallery-grid` opens the lightbox. To add a new carousel, give it slides as direct children and call `carousel(...)`.
@@ -341,3 +342,14 @@ These are hidden so the live site shows only real information. Do not delete the
 - **FAQ section (`#faq`):** six questions in `<details>`, mirrored in a FAQPage JSON-LD block in `<head>`. If you edit a question or answer, edit both places.
 - **Gallery alt text:** includes the album name and "Koramangala Realtors Association". The lightbox shows the short caption from `data-cap`.
 - **Avoid keyword stuffing:** write naturally for people. Never add hidden text or long keyword lists.
+
+
+## Mobile experience (Dec 2026)
+
+- **Gallery:** albums are sorted **newest first** (the `order` array in the script: Kannada Rajyotsava Cup, Cricket Tournament, Meetings, Election). "All" shows 12 photos with a "Show more photos" button. The album buttons scroll sideways and show photo counts. Add a new album by adding its name at the **front** of `order`.
+- **Photo viewer (lightbox):** swipe left or right, arrow buttons, arrow keys, a "3 / 59" counter, Esc or tap outside to close. It works for the gallery and for every photo strip.
+- **Collapsed blocks:** past committees (2024 and 2021) and older events (Meetings and visits, Election) sit inside `<details class="past">`. Events run newest first. New events go at the top of Past events.
+- **Video:** it pauses when scrolled out of view, when the tab is hidden, and when another video starts.
+- **Floating contact:** a Call and WhatsApp button stays at the bottom left (`.fab`), using KRA's number 8123074267.
+- **Members:** search, the count and an A to Z bar stay below the header while scrolling. Phone numbers stay public, as KRA and its parent organisations require.
+- **Page length:** about 16,500 px on a phone (was about 26,500 px).
