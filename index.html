@@ -253,6 +253,17 @@ section{padding:clamp(3rem,7vw,5rem) 0;border-bottom:1px solid var(--line)}
 .mcard img,.mcard .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;background:var(--paper)}
 .mcard .ph{display:grid;place-items:center;font-weight:700;color:var(--green);border:1px solid var(--line)}
 .mcard b{display:block;line-height:1.25}.mcard span{display:block;font-size:.88rem;color:var(--muted)}
+button.mcard{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+button.mcard:hover{border-color:var(--green)}
+.mdlg{border:0;border-radius:14px;padding:1.6rem 1.4rem 1.4rem;width:min(360px,92vw);background:var(--surface);color:var(--ink);text-align:center}
+.mdlg::backdrop{background:rgba(0,0,0,.6)}
+.mdlg img,.mdlg .ph{width:140px;height:140px;border-radius:50%;object-fit:cover;object-position:center 20%;margin:0 auto .8rem;display:grid;place-items:center;font-size:2.4rem;font-weight:700;color:var(--green);background:var(--paper)}
+.mdlg h3{margin:0 0 .3rem;font-size:1.3rem}
+.mdlg dl{margin:1rem 0 0;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:.4rem .9rem;font-size:.95rem}
+.mdlg dt{color:var(--muted);font-weight:600}.mdlg dd{margin:0}
+.mdlg .acts{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.mdlg .acts a{font-weight:600;padding:.5rem 1.1rem;border-radius:999px;background:var(--green);color:var(--on-green);text-decoration:none}
+.mdlg .mclose{display:block;margin:1rem auto 0;font:inherit;font-weight:600;padding:.5rem 1.4rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .mmore{display:block;margin:1.2rem auto 0;font:inherit;font-weight:600;padding:.6rem 1.4rem;border-radius:999px;border:1px solid var(--green);background:var(--surface);color:var(--green);cursor:pointer}
 .mcount{font-size:.9rem;color:var(--muted);margin:.8rem 0 1rem}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -533,6 +544,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <input class="search" type="search" id="msearch" placeholder="Search by name, firm or area" aria-label="Search members">
     <p class="mcount" id="mcount" aria-live="polite"></p>
     <div class="mgrid" id="mrows"></div>
+    <dialog class="mdlg" id="mdlg" aria-label="Member details"><div id="mdbody"></div><button class="mclose" type="button" id="mdclose">Close</button></dialog>
     <button class="mmore" id="mmore" type="button" hidden>Show more members</button>
   </div>
 </section>
@@ -865,11 +877,20 @@ const rows=document.getElementById('mrows'),mcount=document.getElementById('mcou
 let mq='',mshow=24;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function draw(){const q=mq.toLowerCase().trim(),list=members.filter(m=>(m.n+' '+m.f+' '+m.a).toLowerCase().includes(q));
-  rows.innerHTML=list.slice(0,mshow).map(m=>`<div class="mcard">${m.p?`<img src="images/members/${m.p}" alt="${esc(m.n)}, member of Koramangala Realtors Association" loading="lazy" width="64" height="64">`:`<div class="ph" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}<div><b>${esc(m.n)}</b>${m.f?`<span>${esc(m.f)}</span>`:''}${m.a?`<span>${esc(m.a)}</span>`:''}</div></div>`).join('')||'<p>No member matches that search. Try a shorter name.</p>';
+  rows.innerHTML=list.slice(0,mshow).map(m=>`<button type="button" class="mcard" data-i="${members.indexOf(m)}" aria-label="View details of ${esc(m.n)}">${m.p?`<img src="images/members/${m.p}" alt="${esc(m.n)}, member of Koramangala Realtors Association" loading="lazy" width="64" height="64">`:`<div class="ph" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}<div><b>${esc(m.n)}</b>${m.f?`<span>${esc(m.f)}</span>`:''}${m.a?`<span>${esc(m.a)}</span>`:''}</div></button>`).join('')||'<p>No member matches that search. Try a shorter name.</p>';
   mcount.textContent=list.length+(list.length===1?' member':' members');
   mmore.hidden=list.length<=mshow;mmore.textContent='Show more members ('+(list.length-mshow)+' more)';}
 draw();document.getElementById('msearch').addEventListener('input',e=>{mq=e.target.value;mshow=24;draw();});
 mmore.addEventListener('click',()=>{mshow+=24;draw();});
+const mdlg=document.getElementById('mdlg'),mdbody=document.getElementById('mdbody');
+// Optional fields per member, added only with the member's consent: ph (phone, digits), l (languages)
+rows.addEventListener('click',e=>{const c=e.target.closest('.mcard');if(!c)return;const m=members[c.dataset.i];
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+  mdbody.innerHTML=(m.p?`<img src="images/members/${m.p}" alt="${esc(m.n)}">`:`<div class="ph" aria-hidden="true">${esc(m.n.charAt(0))}</div>`)+`<h3>${esc(m.n)}</h3><p style="margin:0;color:var(--muted)">KRA life member</p><dl>${row('Firm',m.f)}${row('Area',m.a)}${row('Languages',m.l)}</dl>`+(m.ph?`<div class="acts"><a href="tel:+91${esc(m.ph)}">Call</a><a href="https://wa.me/91${esc(m.ph)}" rel="noopener">WhatsApp</a></div>`:'');
+  mdlg.showModal();});
+document.getElementById('mdclose').addEventListener('click',()=>mdlg.close());
+mdlg.addEventListener('click',e=>{if(e.target===mdlg)mdlg.close();});
+
 
 </script>
 </body>
