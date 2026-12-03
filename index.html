@@ -193,6 +193,9 @@ section{padding:clamp(3rem,7vw,5rem) 0;border-bottom:1px solid var(--line)}
 .strip::-webkit-scrollbar{display:none}
 .strip figure{margin:0;flex:0 0 calc(33.333% - 7px);scroll-snap-align:start}
 .strip img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;border-radius:10px;cursor:zoom-in}
+.video{max-width:340px;margin:1.6rem auto 0;text-align:center}
+.video video{width:100%;border-radius:10px;background:#000;display:block}
+.video p{font-size:.9rem;color:var(--muted,inherit);margin:.6rem 0 0}
 @media (max-width:820px){.strip figure{flex:0 0 100%}}
 /* event */
 .event{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:start}
@@ -245,6 +248,13 @@ section{padding:clamp(3rem,7vw,5rem) 0;border-bottom:1px solid var(--line)}
 
 /* members */
 .search{width:100%;max-width:420px;padding:.75rem 1rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--surface);color:var(--ink);margin-bottom:1.2rem}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.mcard img,.mcard .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;background:var(--paper)}
+.mcard .ph{display:grid;place-items:center;font-weight:700;color:var(--green);border:1px solid var(--line)}
+.mcard b{display:block;line-height:1.25}.mcard span{display:block;font-size:.88rem;color:var(--muted)}
+.mmore{display:block;margin:1.2rem auto 0;font:inherit;font-weight:600;padding:.6rem 1.4rem;border-radius:999px;border:1px solid var(--green);background:var(--surface);color:var(--green);cursor:pointer}
+.mcount{font-size:.9rem;color:var(--muted);margin:.8rem 0 1rem}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:560px}
 th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
@@ -323,7 +333,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <li><a href="#leadership">Leadership</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#gallery">Gallery</a></li>
-        
+        <li><a href="#members">Members</a></li>
         <li><a href="#koramangala">Koramangala</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -441,6 +451,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
     <div class="strip" id="cricket-strip"><figure><img src="images/event-cricket-2026-01.jpg" alt="Players at the ground" loading="lazy"></figure><figure><img src="images/event-cricket-2026-02.jpg" alt="KRA members at the ground" loading="lazy"></figure><figure><img src="images/event-cricket-2026-03.jpg" alt="Prize distribution with the committee and guests" loading="lazy"></figure><figure><img src="images/event-cricket-2026-04.jpg" alt="Felicitation of a guest" loading="lazy"></figure><figure><img src="images/event-cricket-2026-05.jpg" alt="Trophy handed to the team" loading="lazy"></figure><figure><img src="images/event-cricket-2026-06.jpg" alt="Felicitation of guests" loading="lazy"></figure><figure><img src="images/event-cricket-2026-07.jpg" alt="Felicitation of guests" loading="lazy"></figure><figure><img src="images/event-cricket-2026-08.jpg" alt="Padded up and ready" loading="lazy"></figure></div>
     <div class="dots" id="cricket-strip-dots" aria-hidden="true"></div>
+    <h4 class="evt" style="margin-top:3rem">Kannada Rajyotsava Cup 2026 <span class="kn" style="font-weight:500">ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ ಕಪ್</span></h4>
+    <p class="intro" style="margin:0 0 1.2rem">The first Kannada Rajyotsava cricket tournament in Koramangala began with a puja and was followed by matches, trophies and felicitation of the winners.</p>
+    <div class="video">
+      <video controls preload="none" playsinline poster="videos/kannada-rajyotsava-cup-2026-highlights-poster.jpg" aria-label="Highlights video of the Kannada Rajyotsava Cup 2026">
+        <source src="videos/kannada-rajyotsava-cup-2026-highlights.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+      <p>Highlights of the Kannada Rajyotsava Cup 2026: the puja, the banner, matches and trophies.</p>
+    </div>
+    <div class="strip" id="rajyotsava-strip"><figure><img src="images/gallery-kannada-rajyotsava-cup-2026-01.jpg" alt="Teams with trophies at the Kannada Rajyotsava Cup 2026" loading="lazy"></figure><figure><img src="images/gallery-kannada-rajyotsava-cup-2026-03.jpg" alt="Players gathered at the Kannada Rajyotsava Cup 2026" loading="lazy"></figure><figure><img src="images/gallery-kannada-rajyotsava-cup-2026-09.jpg" alt="Felicitation at the Kannada Rajyotsava Cup 2026" loading="lazy"></figure><figure><img src="images/gallery-kannada-rajyotsava-cup-2026-10.jpg" alt="Prize distribution at the Kannada Rajyotsava Cup 2026" loading="lazy"></figure><figure><img src="images/gallery-kannada-rajyotsava-cup-2026-14.jpg" alt="Trophy presentation at the Kannada Rajyotsava Cup 2026" loading="lazy"></figure><figure><img src="images/gallery-kannada-rajyotsava-cup-2026-17.jpg" alt="Prize distribution at the Kannada Rajyotsava Cup 2026" loading="lazy"></figure></div>
+    <div class="dots" id="rajyotsava-strip-dots" aria-hidden="true"></div>
     <h4 class="evt" style="margin-top:3rem">KRA Election and installation ceremony 2026 <span class="kn" style="font-weight:500">ಚುನಾವಣೆ ಮತ್ತು ಪದಗ್ರಹಣ ಸಮಾರಂಭ</span></h4>
     <div class="event">
       <div>
@@ -505,17 +526,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="members" class="alt" hidden>
+<section id="members" class="alt">
   <div class="wrap">
     <div class="sh"><h2>Member directory</h2><span class="kn">ಸದಸ್ಯರು</span></div>
-    <p class="intro">Registered members of KRA. Digital member ID cards are planned.</p>
-    <input class="search" type="search" id="msearch" placeholder="Search by name, firm or block" aria-label="Search members">
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Name</th><th>Firm</th><th>Area</th><th>Member since</th></tr></thead>
-        <tbody id="mrows"></tbody>
-      </table>
-    </div>
+    <p class="intro">Life members of KRA. Search by name, firm or area of business.</p>
+    <input class="search" type="search" id="msearch" placeholder="Search by name, firm or area" aria-label="Search members">
+    <p class="mcount" id="mcount" aria-live="polite"></p>
+    <div class="mgrid" id="mrows"></div>
+    <button class="mmore" id="mmore" type="button" hidden>Show more members</button>
   </div>
 </section>
 
@@ -593,7 +611,7 @@ btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAt
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
 
 // Gallery: swap "src" in for each slot once real photos are embedded
-const photos=[{cap:"KRA committee with Sri Ramalinga Reddy, Minister for Forest, Ecology and Environment, Government of Karnataka",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-01.jpg"},{cap:"KRA committee with Sri Ramalinga Reddy, Minister for Forest, Ecology and Environment, Government of Karnataka",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-02.jpg"},{cap:"KRA committee meeting Bengaluru City Police",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-03.jpg"},{cap:"KRA meeting and felicitation at the association hall",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-04.jpg"},{cap:"KRA members",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-05.jpg"},{cap:"Players at the ground",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-01.jpg"},{cap:"Members at the ground",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-02.jpg"},{cap:"Prize distribution with the committee",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-03.jpg"},{cap:"Trophy handed to the team",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-04.jpg"},{cap:"Orange and blue team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-05.jpg"},{cap:"Light blue team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-06.jpg"},{cap:"Team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-07.jpg"},{cap:"Team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-08.jpg"},{cap:"Team photo",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-09.jpg"},{cap:"Team photo",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-10.jpg"},{cap:"Team photo",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-11.jpg"},{cap:"Padded up and ready",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-12.jpg"},{cap:"Felicitation of guests",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-13.jpg"},{cap:"Felicitation of guests",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-14.jpg"},{cap:"Felicitation of guests",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-15.jpg"},{cap:"At the ground",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-16.jpg"},{cap:"Felicitation of a guest",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-17.jpg"},{cap:"General Body Meeting",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-01.jpg"},{cap:"Sealed ballot box, election day",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-02.jpg"},{cap:"Ballot box",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-03.jpg"},{cap:"Election certificate",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-04.jpg"},{cap:"Certificate handed to an elected member",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-05.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-06.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-07.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-08.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-09.jpg"},{cap:"Members after the results",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-10.jpg"},{cap:"Members with certificates",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-11.jpg"},{cap:"Members with certificates",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-12.jpg"},{cap:"Celebrating the results",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-13.jpg"},{cap:"Celebrating the results",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-14.jpg"},{cap:"Certificate ceremony at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-15.jpg"},{cap:"Certificate ceremony at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-16.jpg"},{cap:"Certificate presented at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-17.jpg"},{cap:"Certificate presented at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-18.jpg"},{cap:"Members at the meeting hall",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-19.jpg"},{cap:"Members at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-20.jpg"}];
+const photos=[{cap:"KRA committee with Sri Ramalinga Reddy, Minister for Forest, Ecology and Environment, Government of Karnataka",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-01.jpg"},{cap:"KRA committee with Sri Ramalinga Reddy, Minister for Forest, Ecology and Environment, Government of Karnataka",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-02.jpg"},{cap:"KRA committee meeting Bengaluru City Police",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-03.jpg"},{cap:"KRA meeting and felicitation at the association hall",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-04.jpg"},{cap:"KRA members",ev:"Meetings and visits 2026",src:"images/gallery-meetings-and-visits-2026-05.jpg"},{cap:"Players at the ground",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-01.jpg"},{cap:"Members at the ground",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-02.jpg"},{cap:"Prize distribution with the committee",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-03.jpg"},{cap:"Trophy handed to the team",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-04.jpg"},{cap:"Orange and blue team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-05.jpg"},{cap:"Light blue team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-06.jpg"},{cap:"Team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-07.jpg"},{cap:"Team with the trophy",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-08.jpg"},{cap:"Team photo",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-09.jpg"},{cap:"Team photo",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-10.jpg"},{cap:"Team photo",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-11.jpg"},{cap:"Padded up and ready",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-12.jpg"},{cap:"Felicitation of guests",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-13.jpg"},{cap:"Felicitation of guests",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-14.jpg"},{cap:"Felicitation of guests",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-15.jpg"},{cap:"At the ground",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-16.jpg"},{cap:"Felicitation of a guest",ev:"Cricket Tournament 2026",src:"images/gallery-cricket-tournament-2026-17.jpg"},{cap:"General Body Meeting",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-01.jpg"},{cap:"Sealed ballot box, election day",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-02.jpg"},{cap:"Ballot box",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-03.jpg"},{cap:"Election certificate",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-04.jpg"},{cap:"Certificate handed to an elected member",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-05.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-06.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-07.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-08.jpg"},{cap:"Certificate handover",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-09.jpg"},{cap:"Members after the results",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-10.jpg"},{cap:"Members with certificates",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-11.jpg"},{cap:"Members with certificates",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-12.jpg"},{cap:"Celebrating the results",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-13.jpg"},{cap:"Celebrating the results",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-14.jpg"},{cap:"Certificate ceremony at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-15.jpg"},{cap:"Certificate ceremony at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-16.jpg"},{cap:"Certificate presented at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-17.jpg"},{cap:"Certificate presented at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-18.jpg"},{cap:"Members at the meeting hall",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-19.jpg"},{cap:"Members at the office",ev:"Election & Installation 2026",src:"images/gallery-election-installation-2026-20.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-01.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-02.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-03.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-04.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-05.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-06.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-07.jpg"},{cap:"Team photo with trophies at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-08.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-09.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-10.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-11.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-12.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-13.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-14.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-15.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-16.jpg"},{cap:"Prize distribution and felicitation at the Kannada Rajyotsava Cup 2026",ev:"Kannada Rajyotsava Cup 2026",src:"images/gallery-kannada-rajyotsava-cup-2026-17.jpg"}];
 const grid=document.getElementById('gallery-grid'),alb=document.getElementById('albums');
 const evs=['All',...new Set(photos.map(p=>p.ev))];let cur='All';
 function drawG(){grid.innerHTML=photos.filter(p=>cur==='All'||p.ev===cur).map(p=>`<figure><img src="${p.src}" alt="${p.cap} – ${p.ev}, Koramangala Realtors Association" data-cap="${p.cap}" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-radius:8px;width:100%;cursor:zoom-in"><figcaption>${p.cap}</figcaption></figure>`).join('');
@@ -628,7 +646,7 @@ function carousel(box,dotsEl,delay,first){
 }
 carousel(document.getElementById('teams'),document.getElementById('teams-dots'),3000,2000);
 carousel(document.getElementById('posters'),document.getElementById('posters-dots'),2000,1000);
-['meet-strip','cricket-strip','election-strip'].forEach(id=>carousel(document.getElementById(id),document.getElementById(id+'-dots'),3000,2000));
+['meet-strip','cricket-strip','rajyotsava-strip','election-strip'].forEach(id=>carousel(document.getElementById(id),document.getElementById(id+'-dots'),3000,2000));
 
 // Back-to-top button
 const tt=document.getElementById('totop');
@@ -637,23 +655,221 @@ tt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-re
 
 // Lightbox
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg'),lbc=document.getElementById('lbcap');
-['gallery-grid','teams','posters','meet-strip','cricket-strip','election-strip'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.dataset.cap||im.alt;lb.classList.add('open');document.getElementById('lbx').focus();}));
+['gallery-grid','teams','posters','meet-strip','cricket-strip','rajyotsava-strip','election-strip'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.dataset.cap||im.alt;lb.classList.add('open');document.getElementById('lbx').focus();}));
 const closeLb=()=>lb.classList.remove('open');
 document.getElementById('lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 
-// Member directory (sample rows until the real list arrives)
+// Member directory: name, firm, area of business and photo only (no personal details)
 const members=[
-  {n:"G.N. Shiva Shankar",f:"S.S. Enterprises",a:"7th Block",y:"2021"},
-  {n:"C. Venkatesh",f:"Sri Vrushabhadri Enterprises",a:"Koramangala",y:"2021"},
-  {n:"Nagaraj",f:"Yashas Real Estate",a:"Koramangala",y:"2021"},
-  {n:"Sample Member",f:"Sample Realty",a:"4th Block",y:"2022",s:1},
-  {n:"Sample Member",f:"Sample Properties",a:"6th Block",y:"2023",s:1}
+  {n:"A.P. Vishwas",f:"",a:"Koramangala",p:"member-135.jpg"},
+  {n:"A.R. Francis",f:"",a:"Koramangala",p:"member-304.jpg"},
+  {n:"A.V. Saravanan",f:"AVS Real Estate",a:"Koramangala",p:"member-307.jpg"},
+  {n:"A.V. Srinivasulu",f:"",a:"Koramangala, Ejipura",p:"member-147.jpg"},
+  {n:"Abdul Jaheer",f:"",a:"",p:"member-223.jpg"},
+  {n:"Abhinandan N",f:"",a:"Koramangala",p:"member-202.jpg"},
+  {n:"Abhishek A",f:"",a:"Koramangala 5th Block",p:"member-250.jpg"},
+  {n:"Ajay Shankar S.D.",f:"",a:"Wilson Garden",p:"member-332.jpg"},
+  {n:"Ambarish",f:"",a:"HSR Layout, Koramangala",p:"member-425.jpg"},
+  {n:"Amrit Christopher",f:"A Square Properties",a:"Koramangala, Ejipura",p:"member-442.jpg"},
+  {n:"Anand",f:"",a:"1st Block Koramangala",p:"member-328.jpg"},
+  {n:"Anand K.",f:"",a:"Koramangala",p:"member-330.jpg"},
+  {n:"Anand Kumar M",f:"",a:"Koramangala",p:"member-214.jpg"},
+  {n:"Anand M.G.",f:"",a:"Koramangala",p:"member-336.jpg"},
+  {n:"Ananthan",f:"",a:"Koramangala",p:"member-245.jpg"},
+  {n:"Anthony Dominic",f:"",a:"Koramangala",p:"member-228.jpg"},
+  {n:"Ashbulla A.C.",f:"Ashbulla Association",a:"Ejipura Main Road",p:"member-123.jpg"},
+  {n:"Ashith B.K.",f:"",a:"Koramangala",p:"member-404.jpg"},
+  {n:"Ashwath Reddy",f:"",a:"Koramangala",p:"member-335.jpg"},
+  {n:"Augustin Fernandez",f:"",a:"Aswin Layout",p:"member-126.jpg"},
+  {n:"B. Sendil",f:"",a:"Koramangala",p:"member-104.jpg"},
+  {n:"B.G. Girish Kumar",f:"",a:"Koramangala",p:"member-131.jpg"},
+  {n:"B.M. Rajeev",f:"",a:"Koramangala",p:"member-144.jpg"},
+  {n:"Baiju M.A.",f:"",a:"Koramangala",p:"member-103.jpg"},
+  {n:"Bashitha V.",f:"",a:"1st Block, Koramangala",p:"member-410.jpg"},
+  {n:"Bharath Kumar R",f:"",a:"Koramangala 4th Block",p:"member-210.jpg"},
+  {n:"Biju Sebastin",f:"Property Pulse, Jakkasandra",a:"Koramangala",p:"member-149.jpg"},
+  {n:"C. Annamalai",f:"",a:"Koramangala",p:"member-231.jpg"},
+  {n:"C. L. Preetham",f:"",a:"Sarjapura Road",p:"member-402.jpg"},
+  {n:"C. R. Devegowda",f:"",a:"Koramangala",p:"member-239.jpg"},
+  {n:"C. Senna Krishnan",f:"",a:"Koramangala",p:"member-320.jpg"},
+  {n:"C. Venkatesh",f:"",a:"Koramangala",p:"member-313.jpg"},
+  {n:"C.D. Kempe Gowda",f:"",a:"Koramangala",p:"member-344.jpg"},
+  {n:"Chakali Paramesh",f:"",a:"Koramangala",p:"member-430.jpg"},
+  {n:"Chandra K",f:"R.K. Enterprises",a:"Koramangala",p:"member-242.jpg"},
+  {n:"Chandran N",f:"",a:"Koramangala",p:"member-207.jpg"},
+  {n:"Chandrashekar H.V.",f:"",a:"Koramangala",p:"member-401.jpg"},
+  {n:"Chandru",f:"",a:"Koramangala 5th Block",p:"member-301.jpg"},
+  {n:"Charan",f:"",a:"Koramangala 6th Block",p:"member-418.jpg"},
+  {n:"Chethan J",f:"",a:"Koramangala 1st Block",p:"member-229.jpg"},
+  {n:"Chethan J.",f:"Dreamkey Realty",a:"Koramangala",p:"member-436.jpg"},
+  {n:"Chinnaswamy K.",f:"",a:"Koramangala",p:"member-129.jpg"},
+  {n:"D. Manohar",f:"",a:"Koramangala",p:"member-235.jpg"},
+  {n:"D. Varun Kumar",f:"Hombale Properties",a:"Koramangala, HSR Layout",p:"member-445.jpg"},
+  {n:"Damodaran",f:"",a:"Koramangala 8th Block",p:"member-306.jpg"},
+  {n:"Deepu",f:"",a:"Koramangala",p:"member-226.jpg"},
+  {n:"Devaraju C.D.",f:"S.D. Real Estate",a:"Koramangala",p:"member-146.jpg"},
+  {n:"E. Devaraju",f:"T.S. Enterprises",a:"Koramangala",p:"member-408.jpg"},
+  {n:"G. Dinesh Poojari",f:"",a:"Koramangala",p:"member-127.jpg"},
+  {n:"G. Shekar",f:"",a:"Koramangala 8th Block",p:"member-314.jpg"},
+  {n:"G. Venkatesh",f:"",a:"Koramangala",p:"member-321.jpg"},
+  {n:"G.K. Mahesh",f:"",a:"Koramangala 1st Block",p:"member-119.jpg"},
+  {n:"G.N. Shivashankar",f:"",a:"Koramangala",p:"member-145.jpg"},
+  {n:"Gajendra Rao G.",f:"Sai Real Estate",a:"Koramangala",p:"member-437.jpg"},
+  {n:"Gangadhara M.",f:"",a:"Koramangala, Mysore",p:"member-421.jpg"},
+  {n:"Girish",f:"",a:"Koramangala 8th Block",p:"member-244.jpg"},
+  {n:"Gopal Reddy K G",f:"",a:"Koramangala 5th Block",p:"member-222.jpg"},
+  {n:"Guru Prasad M V",f:"",a:"Koramangala",p:"member-213.jpg"},
+  {n:"Hariharan V.S.",f:"",a:"Ejipura",p:"member-343.jpg"},
+  {n:"Harshith Gowda C.D.",f:"",a:"Koramangala",p:"member-133.jpg"},
+  {n:"J. Murugan",f:"",a:"Koramangala",p:"member-302.jpg"},
+  {n:"Jacob Augustine",f:"",a:"Koramangala",p:"member-415.jpg"},
+  {n:"Jans P. John",f:"",a:"Koramangala",p:"member-443.jpg"},
+  {n:"Jaya Prakash Shetty",f:"",a:"Koramangala, Jakkasandra",p:"member-341.jpg"},
+  {n:"Jayarajan K M",f:"",a:"",p:"member-233.jpg"},
+  {n:"Jeevan",f:"",a:"",p:"member-140.jpg"},
+  {n:"Johnson Louis J.",f:"",a:"Koramangala",p:"member-308.jpg"},
+  {n:"K. Manjunath",f:"",a:"Koramangala",p:"member-232.jpg"},
+  {n:"K.S. Chidananda",f:"",a:"Koramangala",p:"member-128.jpg"},
+  {n:"Kallesha N.P.",f:"KPS Property",a:"Koramangala",p:"member-110.jpg"},
+  {n:"Kartik",f:"",a:"Koramangala 7th Block",p:"member-143.jpg"},
+  {n:"Kiran Kumar Sodi",f:"",a:"Koramangala",p:"member-124.jpg"},
+  {n:"Kishan Naik S.",f:"",a:"Jakkasandra Extension, 1st Block",p:"member-432.jpg"},
+  {n:"Krishnappa",f:"",a:"Koramangala",p:"member-216.jpg"},
+  {n:"Krishne Gowda K.M.",f:"",a:"Koramangala",p:"member-118.jpg"},
+  {n:"Kuberappa P. Chandru",f:"",a:"Koramangala",p:"member-311.jpg"},
+  {n:"Kusha Kumar C.L.",f:"",a:"Koramangala",p:"member-350.jpg"},
+  {n:"Lokesh H.M.",f:"",a:"Koramangala",p:"member-303.jpg"},
+  {n:"M. Channa Keshava",f:"",a:"Koramangala",p:"member-305.jpg"},
+  {n:"M. Harsha Vardhan",f:"",a:"Koramangala",p:"member-230.jpg"},
+  {n:"M. L. Ravishankar",f:"",a:"N.G.V",p:"member-224.jpg"},
+  {n:"M. Manjunath",f:"",a:"Ejipura",p:"member-325.jpg"},
+  {n:"M. Soma Sundaram",f:"",a:"",p:"member-150.jpg"},
+  {n:"M.S. Mallikarjun",f:"",a:"Koramangala",p:"member-108.jpg"},
+  {n:"Madegowda",f:"",a:"Koramangala",p:"member-203.jpg"},
+  {n:"Madhu Kumar G.",f:"Renthouz22",a:"Koramangala 8th Block",p:"member-326.jpg"},
+  {n:"Mahadeva K",f:"",a:"Koramangala",p:"member-205.jpg"},
+  {n:"Mahamad Israil",f:"",a:"Koramangala",p:"member-319.jpg"},
+  {n:"Mahesh Gowda",f:"",a:"Koramangala",p:"member-122.jpg"},
+  {n:"Mahesh Kumar N.",f:"Sri Lakshmi Enterprises",a:"Koramangala, Domlur",p:"member-448.jpg"},
+  {n:"Mahesha",f:"",a:"Koramangala",p:"member-125.jpg"},
+  {n:"Mahesha C.L.",f:"Garuda Ventures",a:"Bangalore",p:"member-423.jpg"},
+  {n:"Malik K",f:"",a:"Koramangala",p:"member-249.jpg"},
+  {n:"Mangal Pal",f:"",a:"Koramangala, Ejipura",p:"member-339.jpg"},
+  {n:"Manju C R",f:"RAJ Real Estate",a:"Koramangala",p:"member-240.jpg"},
+  {n:"Manjunath G.",f:"",a:"Koramangala",p:"member-342.jpg"},
+  {n:"Manjunath K",f:"",a:"Koramangala",p:"member-215.jpg"},
+  {n:"Manjunath Reddy S.A.",f:"",a:"Koramangala",p:"member-348.jpg"},
+  {n:"Manjunatha H.",f:"",a:"1st Block Koramangala",p:"member-134.jpg"},
+  {n:"Manoj V.",f:"Vrishabadri Enterprises",a:"Koramangala 5th Block",p:"member-428.jpg"},
+  {n:"Manu M.",f:"",a:"Koramangala",p:"member-318.jpg"},
+  {n:"Mohammed Tariq",f:"Azeem Realtors",a:"Koramangala",p:"member-426.jpg"},
+  {n:"Murthy D.",f:"",a:"Koramangala",p:"member-120.jpg"},
+  {n:"Murthy S.",f:"",a:"Audugodi",p:"member-329.jpg"},
+  {n:"Nagaraj",f:"",a:"Koramangala",p:"member-220.jpg"},
+  {n:"Nagaraj M.",f:"",a:"Koramangala",p:"member-316.jpg"},
+  {n:"Nagarjuna",f:"",a:"Koramangala",p:"member-109.jpg"},
+  {n:"Nanda Gopal",f:"",a:"",p:"member-237.jpg"},
+  {n:"Narasimha Reddy",f:"",a:"Koramangala",p:"member-219.jpg"},
+  {n:"Narayana C.D.",f:"",a:"Koramangala 4th Block",p:"member-105.jpg"},
+  {n:"Nijalingappa",f:"",a:"Koramangala 1st Block, HSR Layout",p:"member-413.jpg"},
+  {n:"O. Gandhar O.G.",f:"Gagan Estates & Builders",a:"Koramangala, South Bangalore",p:"member-409.jpg"},
+  {n:"P. Chandran",f:"",a:"Koramangala",p:"member-444.jpg"},
+  {n:"P. Lohith Reddy",f:"S.B. Enterprises",a:"Koramangala 8th Block",p:"member-221.jpg"},
+  {n:"P. Nagaraj",f:"",a:"Koramangala",p:"member-247.jpg"},
+  {n:"P. Shivaji",f:"",a:"Ejipura",p:"member-323.jpg"},
+  {n:"P.M. Rajesh",f:"",a:"Koramangala",p:"member-345.jpg"},
+  {n:"Panneer Selvam",f:"",a:"Koramangala Ejipura",p:"member-236.jpg"},
+  {n:"Paramesh C D",f:"",a:"Koramangala",p:"member-234.jpg"},
+  {n:"Parashuram",f:"",a:"Koramangala",p:"member-312.jpg"},
+  {n:"Poorna Chandra N.A.",f:"Raj Real Estate",a:"Koramangala",p:"member-446.jpg"},
+  {n:"Prabhu Reddy P.",f:"Balaji Enterprises",a:"Koramangala",p:"member-435.jpg"},
+  {n:"Prakash Naregal",f:"",a:"Koramangala",p:"member-429.jpg"},
+  {n:"Prakash R.",f:"Prakash Real Estate",a:"Koramangala",p:"member-420.jpg"},
+  {n:"Prakasha C.N.",f:"",a:"Koramangala",p:"member-102.jpg"},
+  {n:"Prashanth M.",f:"Home Paint",a:"Koramangala",p:"member-403.jpg"},
+  {n:"Praveen Gowda C.K.",f:"Classic Properties",a:"Koramangala",p:"member-405.jpg"},
+  {n:"Prem Gupta",f:"Unico Vision",a:"Koramangala",p:"member-406.jpg"},
+  {n:"Prithviraj Mote",f:"",a:"Koramangala, H.S.R.",p:"member-347.jpg"},
+  {n:"Purushotham G.",f:"",a:"Koramangala",p:"member-412.jpg"},
+  {n:"Puttaswamy J.",f:"Swamy Properties",a:"Koramangala",p:"member-447.jpg"},
+  {n:"R. Ramesh",f:"OSR Real Estate",a:"Koramangala",p:"member-427.jpg"},
+  {n:"R. Saravana",f:"",a:"Koramangala",p:"member-331.jpg"},
+  {n:"R. Siva Prashanth",f:"",a:"",p:"member-142.jpg"},
+  {n:"R.V. Nagaraja",f:"",a:"Koramangala",p:"member-107.jpg"},
+  {n:"Raghavendra",f:"",a:"Koramangala",p:"member-208.jpg"},
+  {n:"Raghavendra D.",f:"",a:"Koramangala",p:"member-139.jpg"},
+  {n:"Rajesh K.",f:"",a:"Koramangala",p:"member-117.jpg"},
+  {n:"Rajesh K.V.",f:"Bharath Estates",a:"Koramangala 4th Block",p:"member-440.jpg"},
+  {n:"Rajesh R.",f:"",a:"Koramangala",p:"member-141.jpg"},
+  {n:"Rajiv Gandhi",f:"",a:"Ashwini Layout",p:"member-225.jpg"},
+  {n:"Ramachandra S.",f:"Vishnu Realtors",a:"Bangalore",p:"member-419.jpg"},
+  {n:"Ramesh C D",f:"",a:"Koramangala",p:"member-218.jpg"},
+  {n:"Ramesh Gowda",f:"",a:"Koramangala",p:"member-111.jpg"},
+  {n:"Ramesh T.",f:"",a:"Koramangala",p:"member-112.jpg"},
+  {n:"Ravi G. Antha",f:"",a:"Koramangala 6th Block",p:"member-114.jpg"},
+  {n:"Ravi Kumar",f:"",a:"Koramangala 4th Block",p:"member-217.jpg"},
+  {n:"Ravikar Bajavari",f:"RA Consultancy",a:"Koramangala 5th Block",p:"member-227.jpg"},
+  {n:"S. Mohan",f:"",a:"Koramangala 1st Block",p:"member-324.jpg"},
+  {n:"S. Nagaraj",f:"Sai Classic Properties",a:"Koramangala, Ejipura, HSR",p:"member-101.jpg"},
+  {n:"S. Shanmugam",f:"",a:"Koramangala",p:"member-201.jpg"},
+  {n:"S. Subhash",f:"",a:"",p:"member-322.jpg"},
+  {n:"S.T. Janardhana",f:"",a:"Koramangala",p:"member-130.jpg"},
+  {n:"Sahay Kumar J.",f:"",a:"Koramangala",p:"member-334.jpg"},
+  {n:"Saji Kiran H. Gaadkar",f:"",a:"Real Estate",p:"member-407.jpg"},
+  {n:"Santhosh D",f:"",a:"Koramangala",p:"member-238.jpg"},
+  {n:"Sathish C.D.",f:"",a:"Koramangala",p:"member-116.jpg"},
+  {n:"Shiva Kumar K M",f:"SBM Estate",a:"Koramangala",p:"member-206.jpg"},
+  {n:"Shiva Kumar K.C.",f:"",a:"Koramangala",p:"member-132.jpg"},
+  {n:"Shivakumar G. Basapur",f:"Bharath Estates",a:"Koramangala",p:"member-439.jpg"},
+  {n:"Shivakumar S.",f:"Shivakumar",a:"Koramangala 8th Block",p:"member-340.jpg"},
+  {n:"Shivamurthy M.S.",f:"",a:"Koramangala",p:"member-309.jpg"},
+  {n:"Shivanna",f:"",a:"1st Block Koramangala",p:"member-333.jpg"},
+  {n:"Shivaraj Basavaraj Hosamani",f:"",a:"",p:"member-137.jpg"},
+  {n:"Shri Shail Kumbar",f:"",a:"Koramangala",p:"member-337.jpg"},
+  {n:"Somesh Raju",f:"",a:"Koramangala",p:"member-315.jpg"},
+  {n:"Sunil Kumar S R",f:"",a:"Koramangala",p:"member-243.jpg"},
+  {n:"Sunil Kumara",f:"SLV Properties",a:"Koramangala, HSR Layout",p:"member-441.jpg"},
+  {n:"Surendra",f:"",a:"Koramangala",p:"member-317.jpg"},
+  {n:"Suresh A.",f:"",a:"Koramangala",p:"member-121.jpg"},
+  {n:"Suresh Gowda",f:"",a:"Koramangala",p:"member-417.jpg"},
+  {n:"Suresh K.J.",f:"",a:"Koramangala",p:"member-113.jpg"},
+  {n:"Swamy C.",f:"Nandini Real Estate",a:"Koramangala",p:"member-438.jpg"},
+  {n:"Syed Imran",f:"Azeem Realtors",a:"Koramangala, Ejipura, HSR",p:"member-422.jpg"},
+  {n:"Syed Mohammed Roohi",f:"",a:"Koramangala",p:"member-431.jpg"},
+  {n:"Syed Usman",f:"",a:"Koramangala",p:"member-416.jpg"},
+  {n:"Syed Zabiulla Shah",f:"",a:"Koramangala",p:"member-204.jpg"},
+  {n:"Syed Zakir",f:"",a:"Koramangala",p:"member-414.jpg"},
+  {n:"T. Swamy",f:"",a:"Koramangala",p:"member-211.jpg"},
+  {n:"Teertha Gowda",f:"J.K. Real Estate",a:"Koramangala",p:"member-434.jpg"},
+  {n:"Umapathi H.K.",f:"",a:"8th Block",p:"member-327.jpg"},
+  {n:"Umesh S.",f:"",a:"",p:"member-138.jpg"},
+  {n:"V. Dasharath Rao",f:"",a:"Koramangala",p:"member-246.jpg"},
+  {n:"V. Murugan",f:"",a:"Koramangala",p:"member-106.jpg"},
+  {n:"V. Parashuram",f:"",a:"Koramangala",p:"member-338.jpg"},
+  {n:"V. Satish Reddy",f:"S R Real Estate",a:"Koramangala",p:"member-209.jpg"},
+  {n:"Veerappa Basanthappa Hosamani",f:"",a:"Koramangala",p:"member-136.jpg"},
+  {n:"Vijay Kumar",f:"",a:"Jakkasandra, 1st Block, Koramangala",p:"member-433.jpg"},
+  {n:"Vijay Kumar N.",f:"",a:"Venkatapura, Koramangala 3rd Block",p:"member-411.jpg"},
+  {n:"Vijaya Kumar M.K.",f:"",a:"Koramangala, Adugodi",p:"member-346.jpg"},
+  {n:"Vinay D",f:"",a:"Koramangala 4th Block",p:"member-241.jpg"},
+  {n:"Vinesh Kumar V",f:"",a:"Koramangala",p:"member-212.jpg"},
+  {n:"Vinod Kumar S.G.",f:"SD Real Estate",a:"Koramangala 5th Block",p:"member-424.jpg"},
+  {n:"Vishwanath N.",f:"",a:"Koramangala",p:"member-115.jpg"},
+  {n:"Wasim Akram",f:"",a:"Koramangala",p:"member-248.jpg"},
+  {n:"Yashavanth Shetty",f:"",a:"Koramangala",p:"member-349.jpg"},
+  {n:"Yogesh H.M.",f:"",a:"Koramangala",p:"member-310.jpg"},
+  {n:"Yogesh T.",f:"",a:"Koramangala",p:"member-148.jpg"}
 ];
-const rows=document.getElementById('mrows');
-function draw(q=''){q=q.toLowerCase();const list=members.filter(m=>(m.n+m.f+m.a).toLowerCase().includes(q));
-  rows.innerHTML=list.length?list.map(m=>`<tr><td>${m.n}${m.s?'<span class="sample">Sample</span>':''}</td><td>${m.f}</td><td>${m.a}</td><td>${m.y}</td></tr>`).join(''):'<tr><td colspan="4">No member matches that search. Try a shorter name or a block number.</td></tr>';}
-draw();document.getElementById('msearch').addEventListener('input',e=>draw(e.target.value));
+const rows=document.getElementById('mrows'),mcount=document.getElementById('mcount'),mmore=document.getElementById('mmore');
+let mq='',mshow=24;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const q=mq.toLowerCase().trim(),list=members.filter(m=>(m.n+' '+m.f+' '+m.a).toLowerCase().includes(q));
+  rows.innerHTML=list.slice(0,mshow).map(m=>`<div class="mcard">${m.p?`<img src="images/members/${m.p}" alt="${esc(m.n)}, member of Koramangala Realtors Association" loading="lazy" width="64" height="64">`:`<div class="ph" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}<div><b>${esc(m.n)}</b>${m.f?`<span>${esc(m.f)}</span>`:''}${m.a?`<span>${esc(m.a)}</span>`:''}</div></div>`).join('')||'<p>No member matches that search. Try a shorter name.</p>';
+  mcount.textContent=list.length+(list.length===1?' member':' members');
+  mmore.hidden=list.length<=mshow;mmore.textContent='Show more members ('+(list.length-mshow)+' more)';}
+draw();document.getElementById('msearch').addEventListener('input',e=>{mq=e.target.value;mshow=24;draw();});
+mmore.addEventListener('click',()=>{mshow+=24;draw();});
 
 </script>
 </body>

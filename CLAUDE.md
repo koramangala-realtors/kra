@@ -36,6 +36,7 @@ Thrishula coordinates the project. KRA sends content (photos, names, details) on
 /
 ├── index.html   ← the website (HTML + CSS + JS)
 ├── images/      ← all photos, named by section and number (see Image naming)
+├── videos/      ← compressed MP4 videos with a poster image (keep each under about 6 MB). `kannada-rajyotsava-cup-2026-highlights.mp4` is the Kannada Rajyotsava Cup 2026 video
 └── CLAUDE.md    ← this file
 ```
 
@@ -66,7 +67,8 @@ Every file in `/images/` is named `<section>-<number>[-<person>].jpg`, so it is 
 | `event-meetings-2026-NN` / `event-cricket-2026-NN` / `event-election-2026-NN` | Rotating strips inside each past event |
 | `event-cricket-2026-banner-01` | Tournament banner beside the event details |
 | `sponsor-poster-NN` | Rotating sponsor posters |
-| `gallery-<album>-NN` | Gallery photos, by album |
+| `gallery-<album>-NN` | Gallery photos, by album (new album: `gallery-kannada-rajyotsava-cup-2026-NN`, 17 photos) |
+| `members/member-NNN.jpg` | Member directory face photos (200px, cropped from the membership forms) |
 
 When adding a photo, follow the same pattern and continue the numbering. To replace a person's photo, overwrite the file with the same name.
 
@@ -110,10 +112,10 @@ const photos=[ {cap:"Prize distribution with the committee", ev:"Cricket Tournam
 
 Current albums: "Meetings and visits 2026" (5 photos), "Cricket Tournament 2026" (17 photos) and "Election & Installation 2026" (20 photos). The client wants every tournament photo kept in the gallery, so do not trim albums. To add a new event album, add photos with a new `ev` name, e.g. `ev:"Ganesha Festival 2026"`.
 
-**Members.** Rows with `s:1` are dummy rows and show a "Sample" badge. Remove them when the real list arrives.
+**Members.** One object per member: `n` name, `f` firm, `a` area of business, `p` photo file in `images/members/`. The list is sorted by name. To add a member, add a row and a photo.
 
 ```js
-const members=[ {n:"Name", f:"Firm", a:"Block/area", y:"Member since", s:1}, ... ];
+const members=[ {n:"Name", f:"Firm", a:"Area of business", p:"member-101.jpg"}, ... ];
 ```
 
 **Carousels.** `carousel(box, dotsEl, delayMs, firstDelayMs)` in the script makes any horizontal strip auto-rotate with dots, but only when it overflows (on mobile). Rotation pauses for 8 seconds after a touch, and stops when the strip is off-screen. Under `prefers-reduced-motion` it still rotates but jumps instead of sliding. Many phones have this setting on, and the client wants rotation everywhere. Tapping any image in `#teams`, `#posters` or `#gallery-grid` opens the lightbox. To add a new carousel, give it slides as direct children and call `carousel(...)`.
@@ -312,7 +314,8 @@ These follow KRA's own ballot papers and messages:
 
 These are hidden so the live site shows only real information. Do not delete their code.
 
-- **Members section:** `<section id="members" hidden>`, with its nav link removed. Unhide it and restore the nav link when KRA sends the real members list, and delete the sample rows in `members`.
+- **Members section:** now live (Dec 2026) with 198 life members, shown as photo cards with search and a "Show more" button. Each member has only name (`n`), firm (`f`), area of business (`a`) and photo (`p`). Names were read from handwritten forms, so some spellings may need KRA's check.
+- **Member privacy:** the scanned membership forms hold Aadhaar numbers, addresses and phone numbers. Never add those PDFs or pages to this public repo, and never show those fields on the site.
 - **Documents section:** `<section id="documents" hidden>`. Unhide it when the real PDFs are available.
 - **Trustees block:** removed from Leadership. Add it back only with real names.
 - **Footer icons:** WhatsApp, call, email and Google Maps are shown. Add Facebook, Instagram and the others only when KRA gives real links.
