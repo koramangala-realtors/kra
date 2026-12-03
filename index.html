@@ -447,6 +447,7 @@ textarea{min-height:90px;resize:vertical}
 .contact h3{margin:0 0 .4rem;font-size:1rem;color:var(--muted);font-weight:600}
 .contact p{margin:0;font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
 .contact a{color:inherit}
+@media(min-width:1100px){.contact{grid-template-columns:1.2fr 1fr .9fr minmax(300px,1.4fr)}.contact a[href^="mailto:"]{white-space:nowrap}}
 .contact a[href^="mailto:"]{overflow-wrap:break-word;font-size:clamp(.82rem,4.2vw,1rem)}
 .todo{color:var(--red);font-weight:500;font-size:.9rem;display:block;margin-top:.2rem}
 
